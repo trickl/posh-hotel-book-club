@@ -50,7 +50,7 @@ function writeResults(result, ctx) {
       (getJson(PROP.PUBLISHED, {}).publishedAt ? formatUk(new Date(getJson(PROP.PUBLISHED, {}).publishedAt)) : '') + '.'
   }[state];
   var summary = [
-    ['Winning book', winnerText],
+    [state === 'open' ? 'Leading book' : 'Winning book', winnerText],
     ['Valid voters', result.voters],
     ['Status', stateText],
     ['Tie-break', tieBreak ? 'Drawn at random on ' + formatUk(new Date(tieBreak.at)) + ' from ' +

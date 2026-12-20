@@ -1,7 +1,7 @@
 /** The monthly cycle: open the vote, close it at the deadline, draw a tie-break, publish. */
 
 function openVoting(quiet) {
-  var ui = quiet ? null : SpreadsheetApp.getUi();
+  var ui = quiet === true ? null : uiOrNull(); // no dialogs when run from the editor
   var noms = readNominations();
   var problem = nominationProblem(noms);
   if (problem) {
@@ -45,6 +45,10 @@ function openVoting(quiet) {
       ' (UK time).\n\nVoting link (unchanged): ' + props().getProperty(PROP.SHORT_URL),
       ui.ButtonSet.OK);
   }
+}
+
+function uiOrNull() {
+  try { return SpreadsheetApp.getUi(); } catch (e) { return null; }
 }
 
 function nominationProblem(noms) {
@@ -110,10 +114,16 @@ function drawTieBreak() {
     result.rows[0].score + ' points. One will be drawn at random and the result published.',
     ui.ButtonSet.YES_NO);
   if (go !== ui.Button.YES) return;
+  var pick = drawAndPublish(result);
+  ui.alert('The draw has chosen ' + pick, 'The result is now published to members.', ui.ButtonSet.OK);
+}
+
+/** Draws one of the tied leaders at random, records the draw and publishes. */
+function drawAndPublish(result) {
   var pick = result.leaders[Math.floor(Math.random() * result.leaders.length)];
   setJson(PROP.TIE_BREAK, { title: pick, among: result.leaders, at: new Date().toISOString() });
   finalise();
-  ui.alert('The draw has chosen ' + pick, 'The result is now published to members.', ui.ButtonSet.OK);
+  return pick;
 }
 
 /** Publishes the result to the members' page and records it in both history tabs. */
@@ -130,6 +140,8 @@ function finalise() {
       sourceMonth: n.sourceMonth || '', cover: n.cover || '', link: n.link || '',
       first: r.first, second: r.second, third: r.third, score: r.score, rank: r.rank, tied: r.tied
     };
+  }).sort(function (a, b) { // the drawn winner heads its tied group
+    return a.rank - b.rank || (b.title === winner) - (a.title === winner);
   });
   setJson(PROP.PUBLISHED, {
     month: ctx.month, books: books, winner: winner, voters: result.voters,

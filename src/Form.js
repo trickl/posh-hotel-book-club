@@ -74,6 +74,9 @@ function updateForm(noms, month, deadline) {
       .requireLimitOneResponsePerColumn().build());
   form.moveItem(grid.getIndex(), form.getItems().length - 1);
 
+  // Reopen before the messages: Forms refuses a closed-form message while the form is closed.
+  try { form.setPublished(true); } catch (e) { /* older forms are always published */ }
+  form.setAcceptingResponses(true);
   form.setConfirmationMessage(
     'Thank you — your vote for ' + month + ' has been received.\n\n' +
     'The result will be shared with members after voting closes on ' + when + '. ' +
@@ -81,8 +84,6 @@ function updateForm(noms, month, deadline) {
   form.setCustomClosedFormMessage(
     'Voting for ' + month + ' has now closed. Thank you — the result will be shared with ' +
     'members shortly.');
-  try { form.setPublished(true); } catch (e) { /* older forms are always published */ }
-  form.setAcceptingResponses(true);
 }
 
 function listJoin(items) {
@@ -100,12 +101,11 @@ function addBookCard(form, n, i) {
   if (n.description) lines.push('', n.description);
   if (n.link) lines.push('', 'More about the book: ' + n.link);
   var help = lines.join('\n');
+  form.addSectionHeaderItem().setTitle(title).setHelpText(help); // forms hide image help text
   var blob = coverBlob(n.cover);
   if (blob) {
-    form.addImageItem().setImage(blob).setTitle(title).setHelpText(help)
-      .setAlignment(FormApp.Alignment.CENTER).setWidth(200);
-  } else {
-    form.addSectionHeaderItem().setTitle(title).setHelpText(help);
+    form.addImageItem().setImage(blob).setTitle('').setAlignment(FormApp.Alignment.CENTER)
+      .setWidth(180);
   }
 }
 

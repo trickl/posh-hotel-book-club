@@ -2,6 +2,9 @@
 
 var CLUB = 'The Posh Hotel Book Club';
 
+// The members' results page on GitHub Pages; it reads this script's public JSON feed.
+var MEMBERS_PAGE = 'https://trickl.github.io/posh-hotel-book-club/';
+
 var PALETTE = {
   cream: '#F8F3E6',
   paper: '#FFFCF5',

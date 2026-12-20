@@ -20,7 +20,7 @@ function setupClub() {
   noms.getRange('K4:K40').setNumberFormat('@');
   noms.getRange('J4:J40').setNumberFormat('d mmmm yyyy, hh:mm');
   noms.getRange('C4:C40').setFontFamily(FONTS.display).setFontSize(14).setFontWeight('bold')
-    .setFontColor(PALETTE.burgundy);
+    .setFontColor(PALETTE.burgundy).setWrap(true);
   noms.getRange('H4:H40').setWrap(true).setFontSize(10).setVerticalAlignment('top');
   noms.getRange('K3:L3').setBackground(PALETTE.green);
   noms.getRange('E4:E40').setDataValidation(SpreadsheetApp.newDataValidation()
@@ -120,20 +120,24 @@ function seedJanuary2027(sh) {
   });
 }
 
-/** The Cover column shows the cover image found for each nomination. */
+/** The Cover column shows each nomination's cover, as an image in the cell (no external formula). */
 function coverFormulas(sh) {
   var cols = columnsOf(sh);
-  var urlCol = columnToLetter(cols['Cover image URL (optional)']);
   for (var r = HEADER_ROW + 1; r <= HEADER_ROW + 3; r++) {
-    sh.getRange(r, cols['Cover']).setFormula('=IF(' + urlCol + r + '="","",IMAGE(' + urlCol + r + '))');
+    var url = String(sh.getRange(r, cols['Cover image URL (optional)']).getValue() || '');
+    var cell = sh.getRange(r, cols['Cover']);
+    if (/^https:\/\//.test(url)) {
+      try {
+        cell.setValue(SpreadsheetApp.newCellImage().setSourceUrl(url)
+          .setAltTextTitle('Cover').build());
+      } catch (e) {
+        cell.setValue('');
+      }
+    } else {
+      cell.setValue('');
+    }
     sh.setRowHeight(r, 150);
   }
-}
-
-function columnToLetter(n) {
-  var s = '';
-  while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - m - 1) / 26; }
-  return s;
 }
 
 function statusColours(sh) {

@@ -1,7 +1,8 @@
 /**
  * The members' results page (a web app anyone with the link can open, no Google account).
  * It reads only what is public: the current nominations, the published result and the history
- * tabs. It never reads the Votes tab or the live count.
+ * tabs. It never reads the Votes tab or the live count. With ?format=json it serves the same
+ * public data to the GitHub Pages copy (docs/index.html).
  */
 function doGet(e) {
   if (e && e.parameter && e.parameter.format === 'json') { // read by the GitHub Pages copy

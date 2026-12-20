@@ -30,7 +30,8 @@ function links() {
   return {
     voting: props().getProperty(PROP.SHORT_URL) || form.getPublishedUrl(),
     votingLong: form.getPublishedUrl(),
-    results: ScriptApp.getService().getUrl() || '(deploy the web app: Deploy ▸ New deployment ▸ Web app)',
+    results: MEMBERS_PAGE,
+    resultsGoogle: ScriptApp.getService().getUrl() || '(not deployed)',
     admin: ss().getUrl(),
     formEditor: form.getEditUrl()
   };
@@ -41,7 +42,8 @@ function showLinks() {
   var ui = SpreadsheetApp.getUi();
   ui.alert(CLUB + ' — links',
     'Voting form (share with members, never changes):\n' + l.voting + '\n\n' +
-    'Results page (share with members, read-only):\n' + l.results + '\n\n' +
+    'Results page (share with members, read-only):\n' + l.results + '\n' +
+    '(the same page served by Google: ' + l.resultsGoogle + ')\n\n' +
     'This spreadsheet (private):\n' + l.admin, ui.ButtonSet.OK);
 }
 
@@ -59,6 +61,7 @@ function buildGuide() {
     ['', 'The links', ''],
     ['', 'Voting form', l.voting],
     ['', 'Results page', l.results],
+    ['', 'Results (Google copy)', l.resultsGoogle],
     ['', 'This spreadsheet', 'Private — keep it to yourself. ' + l.admin],
     ['', 'Our source book clubs', '']
   ].concat(SOURCE_CLUBS.map(function (c, i) { return [String(i + 1), c.name, c.url]; })).concat([

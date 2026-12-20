@@ -61,6 +61,15 @@ form wording, the Admin Guide and the results page all follow it.
 | `src/Web.js`, `src/Page.html` | The members' results page and its public JSON feed |
 | `docs/` | The GitHub Pages copy of the results page (built by `npm run pages`) |
 | `art/` | The form's header artwork (`header.png`, rendered from `header.html`) |
+| `test/logic.test.js` | Tests of the voting logic (`npm test`) |
+| `test/Rehearsal.gs.js` | An end-to-end rehearsal to paste into Apps Script: closes, ties, draws, cleans up |
+
+### The form's look
+
+Google Forms' theme isn't scriptable, so it was set once in the form editor (Customize theme):
+header image `https://trickl.github.io/posh-hotel-book-club/share.png`, colour `#6B1F2C` with the
+lightest background, Playfair Display 24 for the header, EB Garamond 15 for questions and 12 for
+text. The form is rewritten in place each month, so the theme stays.
 
 ### Working on it
 
