@@ -1,0 +1,21 @@
+{
+  "name": "posh-hotel-book-club",
+  "version": "1.0.0",
+  "description": "Monthly ranked-choice book vote for The Posh Hotel Book Club (Google Forms, Sheets and Apps Script)",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test test/logic.test.js",
+    "push": "clasp push --force",
+    "pages": "node tools/build-pages.js",
+    "preview": "node preview/build.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@google/clasp": "^3.4.1"
+  },
+  "private": true
+}

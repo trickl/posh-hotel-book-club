@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=EB+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1600px;height:400px;overflow:hidden}
+body{background:#F8F3E6;position:relative;font-family:'Cormorant Garamond',serif;
+ background-image:radial-gradient(ellipse at 50% 40%,#FFFCF5 0%,#F8F3E6 55%,#EFE6D1 100%)}
+.frame{position:absolute;inset:18px;border:2px solid #B39359}
+.frame2{position:absolute;inset:26px;border:1px solid #B39359}
+.band{position:absolute;left:0;right:0;bottom:0;height:12px;background:#6B1F2C}
+.band2{position:absolute;left:0;right:0;bottom:12px;height:4px;background:#1F3A2D}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:8px}
+.eb{font:500 22px 'EB Garamond',serif;letter-spacing:.42em;color:#B39359;text-transform:uppercase;margin-bottom:14px}
+h1{margin:0;font-weight:600;font-size:92px;line-height:1;color:#6B1F2C;letter-spacing:.01em}
+.rule{display:flex;align-items:center;gap:22px;color:#B39359;margin-top:18px;width:560px}
+.rule:before,.rule:after{content:'';flex:1;border-top:1.5px solid #B39359}
+.rule span{font-size:30px;line-height:1}
+.tag{font-style:italic;font-weight:500;font-size:32px;color:#1F3A2D;margin-top:10px}
+.side{position:absolute;top:50%;transform:translateY(-55%)}
+.l{left:110px}.r{right:110px;transform:translateY(-55%) scaleX(-1)}
+</style></head><body>
+<div class="frame"></div><div class="frame2"></div><div class="band2"></div><div class="band"></div>
+<svg class="side l" width="170" height="170" viewBox="0 0 80 80">
+ <circle cx="40" cy="40" r="37" fill="none" stroke="#B39359" stroke-width="1.2"/>
+ <circle cx="40" cy="40" r="32" fill="none" stroke="#B39359" stroke-width=".6"/>
+ <path d="M20 52 V28 c7-3 14-3 20 2 c6-5 13-5 20-2 V52 c-7-3-14-3-20 2 c-6-5-13-5-20-2z" fill="#6B1F2C"/>
+ <path d="M40 30 V54" stroke="#F8F3E6" stroke-width="1.2"/>
+ <path d="M24 33 c5-1.5 9-1 13 1.5 M24 38 c5-1.5 9-1 13 1.5 M24 43 c5-1.5 9-1 13 1.5 M43 34.5 c4-2.5 8-3 13-1.5 M43 39.5 c4-2.5 8-3 13-1.5 M43 44.5 c4-2.5 8-3 13-1.5" stroke="#E9DDC2" stroke-width=".9" fill="none"/>
+ <path d="M40 14 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5-2.4 -4.5 2.4 .9-5 -3.6-3.5 5-.7z" fill="#B39359"/>
+</svg>
+<svg class="side r" width="170" height="170" viewBox="0 0 80 80">
+ <circle cx="40" cy="40" r="37" fill="none" stroke="#B39359" stroke-width="1.2"/>
+ <circle cx="40" cy="40" r="32" fill="none" stroke="#B39359" stroke-width=".6"/>
+ <g fill="none" stroke="#1F3A2D" stroke-width="2.2" stroke-linecap="round">
+  <circle cx="30" cy="40" r="9"/><circle cx="30" cy="40" r="4" stroke-width="1.4"/>
+  <path d="M39 40 H62 M52 40 v6 M58 40 v5"/>
+ </g>
+ <path d="M40 14 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5-2.4 -4.5 2.4 .9-5 -3.6-3.5 5-.7z" fill="#B39359"/>
+</svg>
+<div class="c"><div class="eb">Monthly Vote</div><h1>The Posh Hotel Book Club</h1>
+<div class="rule"><span>❦</span></div><div class="tag">Reading in good company</div></div>
+</body></html>
